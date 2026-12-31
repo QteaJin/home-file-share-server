@@ -52,7 +52,19 @@
 <div id="toast" hidden></div>
 <dialog id="dialog"></dialog>
 <input type="file" id="file-input" multiple hidden>
+<dialog id="viewer">
+  <header>
+    <b id="viewer-name"></b>
+    <button id="viewer-prev" data-t-title="previous"><svg><use href="icons.svg#arrow_left"/></svg></button>
+    <button id="viewer-next" data-t-title="next"><svg><use href="icons.svg#arrow_right"/></svg></button>
+    <button id="viewer-download" data-t-title="download"><svg><use href="icons.svg#arrow_download"/></svg></button>
+    <button id="viewer-close" data-t-title="close" autofocus><svg><use href="icons.svg#dismiss"/></svg></button>
+  </header>
+  <div id="viewer-body"></div>
+</dialog>
 <script src="i18n.js"></script>
+<script src="vendor/markdown-it.min.js"></script>
 <script src="app.js"></script>
+<script src="viewer.js"></script>
 </body>
 </html>

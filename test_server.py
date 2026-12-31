@@ -119,3 +119,13 @@ def test_old_trash_is_purged(client, storage):
     storage.trash_days = -1
     storage.cleanup()
     assert client.get("/api/trash").json()["items"] == []
+
+
+def test_view(client):
+    put(client, "a.SVG", b"<svg/>")
+    put(client, "page.html", b"<script></script>")
+    r = client.get("/api/view", params={"path": "a.SVG"})
+    assert r.headers["content-type"].startswith("image/svg+xml")
+    assert r.headers["content-security-policy"].startswith("sandbox")
+    assert "content-disposition" not in r.headers
+    assert client.get("/api/view", params={"path": "page.html"}).status_code == 400

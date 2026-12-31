@@ -13,6 +13,7 @@ A self-hosted file share for a home network with a web interface that looks and 
 - Drag and drop upload of files and whole folders, including empty subfolders
 - Right-click menu: open, download, cut, copy, paste, rename, delete, properties, new folder, sort
 - Multiple selection with Ctrl, Shift or a selection rectangle
+- Double-click opens images and `.md` / `.txt` files in a built-in viewer
 - Selected files download as they are; folders download as ZIP archives
 - Move by dragging onto a folder, copy by holding Ctrl
 - Replace / Skip / Keep both prompt on name conflicts
@@ -99,7 +100,7 @@ journalctl -u fileshare -f
 | Action | Mouse and keyboard | Phone |
 |---|---|---|
 | Upload | drag files or folders into the window | **Upload** button (files only) |
-| Open a folder / download a file | double-click | tap a folder to open it |
+| Open a folder, image or text / download another file | double-click | tap a folder; long press a file and choose **Open** |
 | Select several items | Ctrl, Shift, selection rectangle | tap a file, then tap more items |
 | Context menu | right-click | long press |
 | Move / copy | drag onto a folder / with Ctrl | Cut or Copy, then Paste |
@@ -152,6 +153,7 @@ pytest
 server.py          HTTP API and file operations
 static/            web interface
   app.js           explorer logic
+  viewer.js        image and text viewer
   i18n.js          translations
 test_server.py     server tests
 config.ini         example settings
@@ -159,6 +161,8 @@ install.sh         Ubuntu installer
 ```
 
 ## Credits
+
+Markdown rendering: [markdown-it](https://github.com/markdown-it/markdown-it), MIT License.
 
 Toolbar icons: [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) by Microsoft, MIT License.
 

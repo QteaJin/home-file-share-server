@@ -48,6 +48,10 @@ const STRINGS = {
     err_bad_operation: "Unknown operation",
     err_rejected: "Request rejected",
     err_aborted: "Upload interrupted",
+    err_not_viewable: "This file cannot be previewed",
+    close: "Close", previous: "Previous", next: "Next",
+    cannotShow: "Could not open this file",
+    tooLarge: "The file is too large to preview. Download it instead.",
   },
   ru: {
     locale: "ru", appName: "Файлообменник", root: "Общая папка", trash: "Корзина", search: "Поиск",
@@ -96,6 +100,10 @@ const STRINGS = {
     err_bad_operation: "Неизвестная операция",
     err_rejected: "Запрос отклонён",
     err_aborted: "Загрузка прервана",
+    err_not_viewable: "Этот файл нельзя посмотреть",
+    close: "Закрыть", previous: "Предыдущий", next: "Следующий",
+    cannotShow: "Не удалось открыть файл",
+    tooLarge: "Файл слишком большой для просмотра. Скачайте его.",
   },
 };
 

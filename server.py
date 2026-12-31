@@ -27,6 +27,12 @@ MARKER = ".fileshare"  # есть только на настоящем диск�
 TRASH = ".trash"
 TMP = ".tmp"
 RESERVED = {MARKER, TRASH, TMP}
+# Что можно открыть прямо в браузере; всё остальное только скачивается
+VIEW_TYPES = {
+    ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".gif": "image/gif",
+    ".bmp": "image/bmp", ".webp": "image/webp", ".svg": "image/svg+xml",
+    ".txt": "text/plain", ".md": "text/plain",
+}
 BAD_CHARS = set('\\/:*?"<>|')  # запрещены в Windows, а клиенты в основном оттуда
 SEARCH_LIMIT = 500
 
@@ -368,6 +374,18 @@ def create_app(storage: Storage) -> FastAPI:
         # Всегда attachment: загруженный HTML не должен выполняться на нашем адресе.
         return FileResponse(target, filename=target.name, media_type="application/octet-stream",
                             headers={"X-Content-Type-Options": "nosniff"})
+
+    @api.get("/view")
+    def view(path: str):
+        target = storage.item(path)
+        media_type = VIEW_TYPES.get(target.suffix.lower())
+        if not target.is_file() or not media_type:
+            raise error(400, "not_viewable")
+        # sandbox: скрипты внутри SVG не выполнятся, даже если открыть адрес напрямую
+        return FileResponse(target, media_type=media_type, headers={
+            "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy": "sandbox; default-src 'none'; style-src 'unsafe-inline'",
+        })
 
     @api.get("/zip")
     def download_zip(path: list[str] = Query()):

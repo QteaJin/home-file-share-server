@@ -316,6 +316,7 @@ async function downloadItems(items) {
 function openItem(item) {
   if (state.trash) return properties();
   if (item.dir) go(hashFor(item.path));
+  else if (isViewable(item)) openViewer(item);
   else downloadItems([item]);
 }
 
@@ -628,7 +629,7 @@ view.addEventListener("click", (e) => {
 
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") menu.hidden = true;
-  if (dialog.open || e.target.tagName === "INPUT") return;
+  if (dialog.open || viewer.open || e.target.tagName === "INPUT") return;
   const sel = selectedItems();
   const mod = e.ctrlKey || e.metaKey;
   const can = (cmd) => !$(`[data-cmd="${cmd}"]`).disabled;
@@ -639,7 +640,7 @@ addEventListener("keydown", (e) => {
   else if (mod && e.code === "KeyV") run_("paste");
   else if (e.key === "F2") run_("rename");
   else if (e.key === "Delete") { e.preventDefault(); remove(e.shiftKey); }
-  else if (e.key === "Enter" && sel.length === 1 && e.target.tagName !== "BUTTON") openItem(sel[0]);
+  else if (e.key === "Enter" && sel.length === 1 && e.target.tagName !== "BUTTON") { e.preventDefault(); openItem(sel[0]); }
   else if (e.key === "Backspace") { e.preventDefault(); history.back(); }
   else if (e.key === "Escape") { state.selected.clear(); updateSelection(); }
 });
@@ -791,7 +792,7 @@ addEventListener("dragover", (e) => {
   e.preventDefault(); // иначе браузер откроет брошенный мимо файл
   const internal = e.dataTransfer.types.includes(DRAG_TYPE);
   const external = e.dataTransfer.types.includes("Files") && !internal;
-  const target = !dialog.open && (internal || external) ? dropTarget(e) : null;
+  const target = !dialog.open && !viewer.open && (internal || external) ? dropTarget(e) : null;
   highlight(target?.el);
   e.dataTransfer.dropEffect = !target ? "none" : external || e.ctrlKey ? "copy" : "move";
 });
@@ -801,7 +802,7 @@ addEventListener("dragend", () => highlight(null));
 addEventListener("drop", async (e) => {
   e.preventDefault();
   highlight(null);
-  const target = !dialog.open && dropTarget(e);
+  const target = !dialog.open && !viewer.open && dropTarget(e);
   if (!target) return;
   const internal = e.dataTransfer.getData(DRAG_TYPE);
   if (internal) {
@@ -829,7 +830,7 @@ addEventListener("drop", async (e) => {
 
 // Чтобы изменения, сделанные другими, появлялись сами
 setInterval(() => {
-  if (!document.hidden && !dialog.open && menu.hidden && !state.query && !uploading && $("#lasso").hidden) load(true);
+  if (!document.hidden && !dialog.open && !viewer.open && menu.hidden && !state.query && !uploading && $("#lasso").hidden) load(true);
 }, 5000);
 
 document.querySelector(".lang").addEventListener("click", (e) => {
