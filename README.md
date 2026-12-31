@@ -6,6 +6,8 @@ A self-hosted file share for a home network with a web interface that looks and 
 
 > **Warning:** there is no authentication and no HTTPS. Everyone who can reach the server can read, change and delete all files. Use it only on a trusted local network and never expose the port to the internet.
 
+![Home File Share: folder view with the context menu open](docs/screenshot.png)
+
 ## Features
 
 - Drag and drop upload of files and whole folders, including empty subfolders
