@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File share</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23e8a317' d='M2 7a3 3 0 0 1 3-3h7l3 3h12a3 3 0 0 1 3 3v2H2z'/><path fill='%23ffd262' d='M2 11h28v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="commandbar">
+  <button data-cmd="newFolder"><svg><use href="icons.svg#folder_add"/></svg><span data-t="newFolder"></span></button>
+  <button data-cmd="upload"><svg><use href="icons.svg#arrow_upload"/></svg><span data-t="upload"></span></button>
+  <button data-cmd="download"><svg><use href="icons.svg#arrow_download"/></svg><span data-t="download"></span></button>
+  <i class="sep"></i>
+  <button data-cmd="cut" data-t-title="cut" data-keys="Ctrl+X"><svg><use href="icons.svg#cut"/></svg></button>
+  <button data-cmd="copy" data-t-title="copy" data-keys="Ctrl+C"><svg><use href="icons.svg#copy"/></svg></button>
+  <button data-cmd="paste" data-t-title="paste" data-keys="Ctrl+V"><svg><use href="icons.svg#clipboard_paste"/></svg></button>
+  <button data-cmd="rename" data-t-title="rename" data-keys="F2"><svg><use href="icons.svg#rename"/></svg></button>
+  <button data-cmd="delete" data-t-title="del" data-keys="Del"><svg><use href="icons.svg#delete"/></svg></button>
+  <button data-cmd="restore"><svg><use href="icons.svg#arrow_undo"/></svg><span data-t="restore"></span></button>
+  <i class="sep"></i>
+  <button data-cmd="sortMenu"><svg><use href="icons.svg#arrow_sort"/></svg><span data-t="sort"></span></button>
+  <div class="lang"><button data-lang="en" title="English">EN</button><button data-lang="ru" title="Русский">RU</button></div>
+</header>
+
+<nav class="navbar">
+  <button id="back" data-t-title="back"><svg><use href="icons.svg#arrow_left"/></svg></button>
+  <button id="forward" data-t-title="forward"><svg><use href="icons.svg#arrow_right"/></svg></button>
+  <button id="up" data-t-title="up"><svg><use href="icons.svg#arrow_up"/></svg></button>
+  <button id="refresh" data-t-title="refresh"><svg><use href="icons.svg#arrow_clockwise"/></svg></button>
+  <div id="crumbs" class="field"></div>
+  <label class="field search"><input id="search" type="search" data-t-placeholder="search" autocomplete="off"><svg><use href="icons.svg#search"/></svg></label>
+</nav>
+
+<main>
+  <aside>
+    <a href="#/" id="nav-home"><svg><use href="icons.svg#home"/></svg><span data-t="root"></span></a>
+    <a href="#trash" id="nav-trash"><svg><use href="icons.svg#delete"/></svg><span data-t="trash"></span></a>
+  </aside>
+  <section id="view" tabindex="0">
+    <div id="grid"></div>
+    <div id="empty"></div>
+    <div id="lasso" hidden></div>
+  </section>
+</main>
+
+<footer><span id="status"></span><span id="disk"></span></footer>
+
+<div id="menu" class="menu" hidden></div>
+<div id="transfers" hidden><header><b id="transfer-title"></b><button id="transfer-close" data-t-title="cancelUpload"><svg><use href="icons.svg#dismiss"/></svg></button></header><div id="transfer-file"></div><progress id="transfer-progress" max="1" value="0"></progress></div>
+<div id="toast" hidden></div>
+<dialog id="dialog"></dialog>
+<input type="file" id="file-input" multiple hidden>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
